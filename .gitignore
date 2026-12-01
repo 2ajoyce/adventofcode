@@ -24,8 +24,13 @@ go.work.sum
 # env file
 .env
 
+# Coding tools
+.idea
+
 # Custom for this project
 input.txt
 output.txt
 test_input.txt
 test_output.txt
+puzzle.md
+2025/scripts
