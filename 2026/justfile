@@ -1,0 +1,32 @@
+# justfile
+# Recipes:
+# - init <N>        : bootstraps a day from template/ using scripts/start-day.py
+# - run <N> [file]  : runs the day (default input.txt)
+# - test <N>        : runs tests, only outputs failures
+# - vtest <N>       : runs tests verbosely
+# - check <N>       : go vet + tests
+
+# List recipes
+default:
+    @just --list
+
+# Bootstrap a day from template/
+init day:
+    python scripts/start-day.py {{day}}
+
+# Run a day, optionally against another input file in the day's folder
+run day file="input.txt":
+    go -C {{day}} run . {{file}}
+
+# Normal test, only outputs failures
+test day:
+    go -C {{day}} test ./...
+
+# Verbose test, outputs success & failure
+vtest day:
+    go -C {{day}} test -v ./...
+
+# Vet and test a day
+check day:
+    go -C {{day}} vet ./...
+    go -C {{day}} test ./...
