@@ -83,11 +83,12 @@ def main():
                 dest.write_text("\n".join(lines) + "\n", encoding="utf-8")
                 print(f"Patched module path in: {dest}")
 
-    # Empty puzzle input to paste into (gitignored).
-    input_file = day_dir / "input.txt"
-    if not input_file.exists():
-        input_file.touch()
-        print(f"Created empty: {input_file}")
+    # Empty puzzle input to paste into, and notes for later review (both gitignored).
+    for name in ("input.txt", "notes.md"):
+        f = day_dir / name
+        if not f.exists():
+            f.touch()
+            print(f"Created empty: {f}")
 
     print(f"Done. Copied {copied} file(s), skipped {skipped} existing file(s).")
 
