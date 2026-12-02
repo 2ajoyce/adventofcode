@@ -68,7 +68,7 @@ func Solve1(input iter.Seq[int]) (string, error) {
 	}
 	largest := 0
 	for i, count := range counts {
-		if count > counts[largest] {
+		if count > counts[largest] || largest == 0 {
 			largest = i
 		}
 	}
@@ -78,7 +78,7 @@ func Solve1(input iter.Seq[int]) (string, error) {
 		if i == largest {
 			continue
 		}
-		if count > counts[secondLargest] {
+		if count > counts[secondLargest] || secondLargest == 0 {
 			secondLargest = i
 		}
 	}
@@ -88,7 +88,7 @@ func Solve1(input iter.Seq[int]) (string, error) {
 		if i == largest || i == secondLargest {
 			continue
 		}
-		if count > counts[thirdLargest] {
+		if count > counts[thirdLargest] || thirdLargest == 0 {
 			thirdLargest = i
 		}
 	}
@@ -96,9 +96,35 @@ func Solve1(input iter.Seq[int]) (string, error) {
 }
 
 func Solve2(input iter.Seq[int]) (string, error) {
-	total := 0
+	counts := make(map[int]int)
 	for line := range input {
-		total += line // Increment the total by the number of characters in the line
+		counts[line]++
 	}
-	return fmt.Sprintf("%d", total), nil
+	smallest := 0
+	for i, count := range counts {
+		if count < counts[smallest] || smallest == 0 {
+			smallest = i
+		}
+	}
+
+	secondSmallest := 0
+	for i, count := range counts {
+		if i == smallest {
+			continue
+		}
+		if count < counts[secondSmallest] || secondSmallest == 0 {
+			secondSmallest = i
+		}
+	}
+
+	thirdSmallest := 0
+	for i, count := range counts {
+		if i == smallest || i == secondSmallest {
+			continue
+		}
+		if count < counts[thirdSmallest] || thirdSmallest == 0 {
+			thirdSmallest = i
+		}
+	}
+	return fmt.Sprintf("%d", smallest*secondSmallest*thirdSmallest), nil
 }
