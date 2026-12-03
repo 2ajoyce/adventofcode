@@ -57,8 +57,16 @@ func TestSolve1(t *testing.T) {
 func TestSolve2(t *testing.T) {
 	runCases(t, Solve2, []testCase{
 		{name: "AOC Example 1", input: []string{
-			"123",
-			"456",
-		}, output: "6"},
+			"rybryb",
+		}, output: "32"},
+		{name: "AOC Example 2", input: []string{
+			"vrvbvg",
+		}, output: "33"},
+		{name: "AOC Example 3", input: []string{
+			"groovyyoyo",
+		}, output: "55"},
+		{name: "AOC Example 4", input: []string{
+			"roygbvroygbvroygbv",
+		}, output: "103"},
 	})
 }

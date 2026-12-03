@@ -2,9 +2,11 @@ package main
 
 import (
 	"bufio"
+	"cmp"
 	"fmt"
 	"iter"
 	"os"
+	"slices"
 )
 
 func main() {
@@ -66,30 +68,57 @@ func Solve1(input iter.Seq[string]) (string, error) {
 	for line := range input {
 		instructions := StrToArrRune(line)
 		wpSet := []rune{'r', 'o', 'y', 'g', 'b', 'v'}
-		var wpStack []rune
-		wpStack = append(wpStack, wpSet...)
-		// The first waypoint doesn't count
-		wpStack = wpStack[1:]
-		// Iterate over the instructions
-		for _, instruction := range instructions {
-			if len(wpStack) < 6 {
-				wpStack = append(wpStack, wpSet...)
-			}
-			for wpStack[0] != instruction {
-				wpStack = wpStack[1:]
-				total++
-			}
-			wpStack = wpStack[1:]
-			total++
-		}
+		total = walk(wpSet, instructions)
 	}
 	return fmt.Sprintf("%d", total), nil
 }
 
-func Solve2(input iter.Seq[string]) (string, error) {
+func walk(wpSet []rune, instructions []rune) int {
+	var wpStack []rune
 	total := 0
-	for line := range input {
-		total += len(line) // Increment the total by the number of characters in the line
+	wpStack = append(wpStack, wpSet...)
+	// The first waypoint doesn't count
+	wpStack = wpStack[1:]
+	// Iterate over the instructions
+	for _, instruction := range instructions {
+		if len(wpStack) < 6 {
+			wpStack = append(wpStack, wpSet...)
+		}
+		for wpStack[0] != instruction {
+			wpStack = wpStack[1:]
+			total++
+		}
+		wpStack = wpStack[1:]
+		total++
 	}
-	return fmt.Sprintf("%d", total), nil
+	return total
+}
+
+func Solve2(input iter.Seq[string]) (string, error) {
+	var v int
+	for line := range input {
+		instructions := StrToArrRune(line)
+		wpSet := []rune{'r', 'o', 'y', 'g', 'b', 'v'}
+
+		// Re-order the wpSet so that r is at the end
+		var sortedWPSet []rune
+		sortedWPSet = append(sortedWPSet, wpSet[1:]...)
+		sortedWPSet = append(sortedWPSet, wpSet[:1]...)
+
+		// Reverse the set
+		slices.Reverse(sortedWPSet)
+
+		// Create the ranking
+		var rank = map[rune]int{}
+		for i, wp := range sortedWPSet {
+			rank[wp] = i
+		}
+
+		slices.SortFunc(instructions, func(a, b rune) int {
+			return cmp.Compare(rank[a], rank[b])
+		})
+
+		v = walk(wpSet, instructions)
+	}
+	return fmt.Sprintf("%d", v), nil
 }
