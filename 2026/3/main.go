@@ -2,9 +2,11 @@ package main
 
 import (
 	"bufio"
+	"cmp"
 	"fmt"
 	"iter"
 	"os"
+	"slices"
 )
 
 func main() {
@@ -98,14 +100,6 @@ func Solve1(input iter.Seq[string]) (string, error) {
 	return fmt.Sprintf("%d", total), nil
 }
 
-func Solve2(input iter.Seq[string]) (string, error) {
-	total := 0
-	for line := range input {
-		total += len(line) // Increment the total by the number of characters in the line
-	}
-	return fmt.Sprintf("%d", total), nil
-}
-
 // Returns the data parsed into rows, and parsed into columns
 // The data is stored as a map of slices as
 // I expect to use it as
@@ -175,4 +169,71 @@ func isSquare(tL coord, tR coord, bR coord, bL coord) bool {
 		return true
 	}
 	return false
+}
+
+// Everything above here is from the first half, where I built it trying to find all rectangles because I mis-read
+// the problem
+
+func (c coord) Compare(o coord) int {
+	return cmp.Or(cmp.Compare(c.x, o.x), cmp.Compare(c.y, o.y))
+}
+
+type square struct {
+	corners [4]coord
+}
+
+func newSquare(a, b, c, d coord) square {
+	s := square{corners: [4]coord{a, b, c, d}}
+	slices.SortFunc(s.corners[:], coord.Compare)
+	return s
+}
+
+func isRightAngle(a, b, c coord) bool {
+	return (a.x-b.x)*(c.x-b.x)+(a.y-b.y)*(c.y-b.y) == 0
+}
+
+func Solve2(input iter.Seq[string]) (string, error) {
+	corners := make([]coord, 0)
+	y := 0
+	for line := range input {
+		for x, char := range line {
+			if char == '.' {
+				continue
+			} else if char == '#' {
+				corners = append(corners, coord{x, y})
+			}
+		}
+		y++
+	}
+
+	squares := make([]square, 0)
+
+	// For every corner
+	for _, topLeftCorner := range corners {
+		for _, topRightCorner := range corners {
+			if topRightCorner.x <= topLeftCorner.x {
+				continue
+			}
+			sideLength := topRightCorner.x - topLeftCorner.x
+			for _, bottomRightCorner := range corners {
+				if bottomRightCorner.y != topRightCorner.y+sideLength {
+					continue
+				}
+				for _, bottomLeftCorner := range corners {
+					if bottomLeftCorner.x != bottomRightCorner.x-sideLength {
+						continue
+					}
+					if bottomLeftCorner.y-sideLength != topLeftCorner.y {
+						continue
+					}
+					s := newSquare(topLeftCorner, topRightCorner, bottomRightCorner, bottomLeftCorner)
+					if isRightAngle(topLeftCorner, topRightCorner, bottomRightCorner) && !slices.Contains(squares, s) {
+						squares = append(squares, s)
+					}
+				}
+			}
+		}
+	}
+
+	return fmt.Sprintf("%d", len(squares)), nil
 }

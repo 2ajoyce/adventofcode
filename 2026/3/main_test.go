@@ -115,9 +115,70 @@ func TestSolve1(t *testing.T) {
 
 func TestSolve2(t *testing.T) {
 	runCases(t, Solve2, []testCase{
-		{name: "AOC Example 1", input: []string{
-			"123",
-			"456",
+		{name: "AOC Example OneSquare 1", input: []string{
+			"#...#",
+			".....",
+			".....",
+			".....",
+			"#...#",
+		}, output: "1"},
+		{name: "AOC Example OneSquare 2", input: []string{
+			".#...",
+			"....#",
+			".....",
+			"#....",
+			"...#.",
+		}, output: "1"},
+		{name: "AOC Example OneSquare 3", input: []string{
+			"..#..",
+			".....",
+			"#...#",
+			".....",
+			"..#..",
+		}, output: "1"},
+		{name: "AOC Example OneSquare 4", input: []string{
+			"....#..",
+			".......",
+			"#......",
+			".......",
+			"......#",
+			".......",
+			"..#....",
+		}, output: "1"},
+		{name: "AOC Example SixSquare 1", input: []string{
+			"#..#..#",
+			".......",
+			".......",
+			"#..#..#",
+			".......",
+			".......",
+			"#..#..#",
 		}, output: "6"},
+		{name: "AOC Example SixSquare 2", input: []string{
+			"..#....",
+			"....#..",
+			".#....#",
+			"...#...",
+			"#....#.",
+			"..#....",
+			"....#..",
+		}, output: "6"},
+
+		{name: "AOC Example FiveSquare 1", input: []string{
+			"#.###",
+			".##.#",
+			"##.##",
+			".#.#.",
+			".##.#",
+		}, output: "5"},
+		{name: "AOC Example BigSquare", input: []string{
+			"#######",
+			"#######",
+			"#######",
+			"#######",
+			"#######",
+			"#######",
+			"#######",
+		}, output: "196"},
 	})
 }
