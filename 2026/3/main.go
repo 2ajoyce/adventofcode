@@ -75,20 +75,19 @@ func Solve1(input iter.Seq[string]) (string, error) {
 	rows, cols := toRowsAndColumns(board)
 
 	for _, row := range rows {
-		fmt.Printf("For row %d\n", row)
 		for topLeftCornerIdx, topLeftCorner := range row { // Validated this idx
 			topRightCorners := getTopRightCorners(row, topLeftCornerIdx)
-			fmt.Printf("TopLeftCorner %d -> TopRightCorners %d\n", topLeftCorner, topRightCorners)
 			for _, topRightCorner := range topRightCorners {
 				bottomRightCorners := getBottomRightCorners(cols[topRightCorner.y], topRightCorner)
-				fmt.Printf("TopRightCorner %d -> BottomRightCorners %d\n", topRightCorner, bottomRightCorners)
 				for _, bottomRightCorner := range bottomRightCorners {
 					bottomLeftCorners := getBottomLeftCorners(rows[bottomRightCorner.x], bottomRightCorner)
-					fmt.Printf("BottomRightCorner %d -> BottomLeftCorners %d\n", bottomRightCorner, bottomLeftCorners)
 					for _, bottomLeftCorner := range bottomLeftCorners {
 						if bottomLeftCorner.y == topLeftCorner.y {
-							fmt.Printf("BottomLeftCorner %d -> TopLeftCorners %d\n", bottomLeftCorner, topLeftCorner)
-							total++
+							// Only count it if it is square
+							// I didn't realize we were only counting squares till I was already done
+							if isSquare(topLeftCorner, topRightCorner, bottomRightCorner, bottomLeftCorner) {
+								total++
+							}
 						}
 					}
 				}
@@ -134,15 +133,6 @@ func toRowsAndColumns(board []string) (map[int][]coord, map[int][]coord) {
 		}
 	}
 
-	fmt.Println("Rows")
-	for _, row := range rows {
-		fmt.Printf("%d\n", row)
-	}
-	fmt.Println("Cols")
-	for _, col := range cols {
-		fmt.Printf("%d\n", col)
-	}
-
 	return rows, cols
 }
 
@@ -174,4 +164,15 @@ func getBottomLeftCorners(row []coord, bottomRightCorner coord) []coord {
 		}
 	}
 	return corners
+}
+
+func isSquare(tL coord, tR coord, bR coord, bL coord) bool {
+	topLength := tR.y - tL.y
+	bottomLength := bR.y - bL.y
+	leftLength := bL.x - tL.x
+	rightLength := bR.x - tR.x
+	if topLength == bottomLength && topLength == leftLength && topLength == rightLength {
+		return true
+	}
+	return false
 }
