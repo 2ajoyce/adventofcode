@@ -138,8 +138,12 @@ func SmallestSequence(instructions string) string {
 
 func Solve2(input iter.Seq[string]) (string, error) {
 	total := 0
+	barcode := strings.Builder{}
 	for line := range input {
-		total += len(line) // Increment the total by the number of characters in the line
+		barcode.WriteString(strings.TrimRight(line, "\r\n"))
 	}
+	s := SmallestSequence(barcode.String())
+	total += len(s)
+
 	return fmt.Sprintf("%d", total), nil
 }
