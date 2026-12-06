@@ -187,6 +187,42 @@ func PushButtons(cache [][]int, display int, input []Button, depth int, maxDepth
 }
 
 func Solve2(input []Button) (string, error) {
-	total := 0
+	var total int
+	var values []int
+
+	// Set up the cache as []display[]button
+	var cacheValues [][]int
+	cacheValues = make([][]int, 10_000)
+
+	cacheValues = PushAllTheButtons(cacheValues, 0, input)
+
+	for i, _ := range cacheValues {
+		if len(cacheValues[i]) > 0 {
+			values = append(values, i)
+		}
+	}
+
+	for _, v := range values {
+		total += v
+	}
+
 	return fmt.Sprintf("%d", total), nil
+}
+
+func PushAllTheButtons(cache [][]int, display int, input []Button) [][]int {
+	if len(strconv.Itoa(display)) > 4 || len(cache[display]) > 0 {
+		return cache
+	}
+
+	cache[display] = make([]int, len(input))
+	for i, b := range input {
+		r := b.Push(display)
+		cache[display][i] = r
+	}
+
+	for _, v := range cache[display] {
+		cache = PushAllTheButtons(cache, v, input)
+	}
+
+	return cache
 }

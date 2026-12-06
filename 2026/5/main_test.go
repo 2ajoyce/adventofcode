@@ -33,8 +33,7 @@ func TestSolve1(t *testing.T) {
 }
 
 func TestSolve2(t *testing.T) {
-	t.Skip("Part 2 example not added yet")
 	runCases(t, Solve2, ParseInput, []testCase{
-		{name: "AOC Example 1", input: "123456", output: "6"},
+		{name: "AOC Example 1", input: "[9] [*9] [/2] [1->9] [oct] [bksp]", output: "35332647"},
 	})
 }
